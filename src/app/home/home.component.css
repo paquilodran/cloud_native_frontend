@@ -394,8 +394,6 @@
   object-fit: cover;
   object-position: center center;
   display: block;
-  filter: contrast(1.1) saturate(1.2) brightness(1.05);
-  opacity: 1;
 }
 
 /* Degradado lateral izquierdo oscuro SOLO detrás del texto para que "Enter the MATRIX" y los CTAs se lean con contraste perfecto sin oscurecer la acción */
