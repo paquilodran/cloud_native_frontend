@@ -19,8 +19,7 @@
       <video
         #heroVideo
         class="fmh-video"
-        src="/matrix-hero.mp4"
-        poster="/matrix-hero-bg.png"
+        src="/matrix-hero.mp4?v=20261129_hero"
         autoplay
         [muted]="true"
         muted
@@ -28,6 +27,7 @@
         playsinline
         preload="auto"
         (loadeddata)="onVideoLoaded(heroVideo)"
+        (canplay)="onVideoLoaded(heroVideo)"
       ></video>
     </div>
     <div class="fmh-scrim" aria-hidden="true"></div>

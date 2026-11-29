@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, HostListener, OnDestroy, OnInit, inject } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MsalService } from '@azure/msal-angular';
@@ -44,7 +44,20 @@ export interface ToastNotification {
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
-export class HomeComponent implements OnInit, OnDestroy {
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
+  @ViewChild('heroVideo') heroVideoRef?: ElementRef<HTMLVideoElement>;
+
+  ngAfterViewInit(): void {
+    if (typeof window !== 'undefined') {
+      setTimeout(() => {
+        if (this.heroVideoRef?.nativeElement) {
+          const v = this.heroVideoRef.nativeElement;
+          v.muted = true;
+          v.play().catch(() => {});
+        }
+      }, 50);
+    }
+  }
   private readonly msal = inject(MsalService);
   private readonly cartasService = inject(CartasService);
   private readonly rabbitMQService = inject(RabbitMQService);
