@@ -71,6 +71,13 @@ export class HomeComponent implements OnInit, OnDestroy {
   pingLatencia = 'HTTP/2 200 OK • Latencia: 23ms (AWS us-east-1)';
   isHealingAnim = false;
 
+  onVideoLoaded(video: HTMLVideoElement): void {
+    if (video) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  }
+
   onMorpheusMouseMove(event: MouseEvent): void {
     const target = event.currentTarget as HTMLElement | null;
     if (!target) return;
