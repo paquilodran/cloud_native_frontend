@@ -19,15 +19,16 @@
       <video
         #heroVideo
         class="fmh-video"
+        src="/matrix-hero.mp4"
+        poster="/matrix-hero-bg.png"
         autoplay
+        [muted]="true"
         muted
         loop
         playsinline
         preload="auto"
         (loadeddata)="onVideoLoaded(heroVideo)"
-      >
-        <source src="/matrix-hero.mp4" type="video/mp4" />
-      </video>
+      ></video>
     </div>
     <div class="fmh-scrim" aria-hidden="true"></div>
     <div class="fmh-blinds" aria-hidden="true"></div>
