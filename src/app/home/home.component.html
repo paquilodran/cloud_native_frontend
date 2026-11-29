@@ -10,12 +10,25 @@
     (mouseleave)="onMorpheusMouseLeave()"
     aria-label="Enter the Matrix"
   >
-    <!-- Escena de Neo sin bordes laterales + paralaje 3D sutil con el mouse -->
+    <!-- Video cinematográfico 1080p en loop (Neo deteniendo las balas + código Matrix) con paralaje 3D -->
     <div
-      class="fmh-photo"
-      [style.transform]="'scale(1.03) translate3d(' + (parallaxX * -0.55) + 'px,' + (parallaxY * -0.4) + 'px,0)'"
+      class="fmh-video-wrap"
+      [style.transform]="'scale(1.04) translate3d(' + (parallaxX * -0.55) + 'px,' + (parallaxY * -0.4) + 'px,0)'"
       aria-hidden="true"
-    ></div>
+    >
+      <video
+        class="fmh-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="/matrix-hero-bg.png"
+      >
+        <source src="/matrix-hero.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="fmh-scrim" aria-hidden="true"></div>
     <div class="fmh-blinds" aria-hidden="true"></div>
     <div class="fmh-flare" aria-hidden="true"></div>
 

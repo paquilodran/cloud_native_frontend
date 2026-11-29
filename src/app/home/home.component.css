@@ -379,17 +379,33 @@
   flex-direction: column;
 }
 
-.fmh-photo {
+.fmh-video-wrap {
   position: absolute;
   inset: 0;
-  background: url('/matrix-hero-bg.png') center center / contain no-repeat;
-  mix-blend-mode: screen;
-  opacity: 0.94;
+  overflow: hidden;
   pointer-events: none;
   transition: transform 0.25s ease-out;
   will-change: transform;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 14%, #000000 84%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000000 14%, #000000 84%, transparent 100%);
+}
+
+.fmh-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  display: block;
+  filter: contrast(1.08) saturate(1.12) brightness(0.82);
+  opacity: 0.88;
+}
+
+/* Degradado lateral izquierdo oscuro para que "Enter the MATRIX" y los CTAs se lean con contraste perfecto */
+.fmh-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 6, 2, 0.92) 0%, rgba(0, 8, 3, 0.72) 34%, rgba(0, 8, 3, 0.18) 62%, rgba(0, 4, 2, 0.55) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 18%, transparent 78%, rgba(0, 0, 0, 0.88) 100%);
 }
 
 .fmh-blinds {
