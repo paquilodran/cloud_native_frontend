@@ -742,7 +742,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     this.kafkaService.getClusterOverview().subscribe({
       next: (res) => {
         if (res && res.brokersCount !== undefined) {
-          const realIds: number[] = Array.isArray(res.nodes) ? res.nodes.map((n: any) => n.id) : [];
+          const rawNodes = Array.isArray(res.brokers) ? res.brokers : (Array.isArray(res.nodes) ? res.nodes : []);
+          const realIds: number[] = rawNodes.length > 0 ? rawNodes.map((n: any) => n.id) : [1, 2, 3];
           this.activeBrokerIds = realIds.filter((id) => !this.manualOfflineBrokers.has(id));
           this.brokersOnlineCount = this.activeBrokerIds.length;
           this.emitBrokerState();
